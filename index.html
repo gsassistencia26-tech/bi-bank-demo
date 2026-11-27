@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>B&I Bank — Protótipo Demonstrativo</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070b14">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<style>
+:root{
+  --bg:#070b14;--panel:#0f1627;--panel2:#121b31;--panel3:#0c1323;--line:#1f2a44;--ink:#eef3ff;--muted:#9aa8c7;
+  --brand:#4d7cff;--brand2:#7f5cff;--ok:#20c997;--warn:#ffb648;--danger:#ff6b6b;--soft:#0b1120;
+}
+*{box-sizing:border-box}html,body{margin:0;background:linear-gradient(180deg,#060a13,#0a1020 32%,#070b14);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}.app{max-width:500px;min-height:100vh;margin:auto;background:rgba(7,11,20,.96);box-shadow:0 0 0 1px #111a2d,0 20px 60px rgba(0,0,0,.45)}.hidden{display:none!important}
+.login{min-height:100vh;padding:30px 26px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at top left,#183365 0,#0d1730 38%,#070b14 100%)}
+.logo{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#15294f,#0d1730);border:1px solid #2a3b65;font-weight:900;letter-spacing:.05em;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 25px rgba(0,0,0,.35)}
+.login h1{margin:20px 0 10px;font-size:32px;line-height:1.08}.login p{margin:0;color:#c7d3f0;line-height:1.55}.login-card{margin-top:24px;background:rgba(15,22,39,.88);backdrop-filter:blur(10px);border:1px solid #243353;border-radius:26px;padding:24px;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;background:#12203c;color:#a8c3ff;border:1px solid #294271}.field{display:block;margin:15px 0 7px;font-size:13px;font-weight:800;color:#dce7ff}.control{width:100%;background:#0b1221;border:1px solid #22314f;color:var(--ink);border-radius:14px;padding:13px 14px;outline:none}.control:focus{border-color:#4d7cff;box-shadow:0 0 0 3px rgba(77,124,255,.14)}.btn{width:100%;border:0;border-radius:14px;padding:14px 16px;margin-top:18px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:900;box-shadow:0 10px 30px rgba(77,124,255,.25)}.btn.secondary{background:#10192c;border:1px solid #22314f;box-shadow:none}.btn[disabled]{opacity:.55;cursor:not-allowed}.note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.5}.err{margin-top:10px;color:#ff9797;font-size:13px}
+.alert{padding:11px 16px;border-bottom:1px solid #23304f;background:#0d1628;color:#ffcf78;font-size:12px;text-align:center}.top{padding:24px 22px 30px;background:radial-gradient(circle at 20% 0%,#17336a 0,#0d1833 42%,#09111e 100%);border-bottom:1px solid #1a2743}.topline,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#132344,#0f1930);border:1px solid #27406e;font-weight:800}.greet{font-size:13px;color:#c7d3f0}.greet strong{display:block;color:#fff;font-size:18px;margin-top:4px}.logout{border:1px solid #2a406d;background:#0f1930;color:#dce7ff;border-radius:12px;padding:8px 12px}.cards{display:grid;gap:12px;margin-top:20px}.card{background:linear-gradient(180deg,rgba(17,27,50,.95),rgba(12,19,35,.95));border:1px solid #21304f;border-radius:20px;padding:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.kicker{font-size:12px;color:#9db0d6}.big{font-size:31px;font-weight:900;letter-spacing:-.03em;margin:6px 0 2px}.small{font-size:12px;color:#aebada}.chip{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid #2b416f;background:#11203d;color:#cfe0ff;font-size:11px;font-weight:800}.status{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:900}.status.pending{background:#2a2110;color:#ffcc73;border:1px solid #5a4320}.status.ok{background:#0f2a24;color:#70e0bb;border:1px solid #1e5947}.status.lock{background:#13203a;color:#a9c6ff;border:1px solid #2c467a}.main{padding:20px 18px 100px}.section{display:none}.section.active{display:block}.page-head{font-size:24px;margin:4px 0 6px}.muted{font-size:13px;color:var(--muted)}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.action{border:1px solid #20304c;background:linear-gradient(180deg,#10192d,#0c1323);border-radius:18px;padding:15px 8px 12px;color:#d8e4ff;font-size:12px;font-weight:800;text-align:center}.action span{display:block;font-size:22px;margin-bottom:8px}.panel{margin-top:18px;background:linear-gradient(180deg,#0f1627,#0b1221);border:1px solid #1e2c48;border-radius:20px;padding:16px}.panel h3{margin:0 0 12px;font-size:16px}.softbox{margin-top:14px;padding:14px;background:#0a1222;border:1px solid #1b2943;border-radius:16px;color:#b6c3df;font-size:13px;line-height:1.55}.subcards{display:grid;gap:12px;margin-top:14px}.txn{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #18233a}.txn:last-child{border-bottom:0}.txnicon{width:42px;height:42px;border-radius:13px;background:#101a2f;border:1px solid #223454;display:grid;place-items:center;color:#a8c3ff;font-size:18px}.txntext{flex:1;min-width:0}.txntext strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txntext small{font-size:11px;color:var(--muted)}.amount{font-size:13px;font-weight:900;white-space:nowrap}.positive{color:var(--ok)}.negative{color:var(--danger)}.summary{background:#0a1120;border:1px solid #18243a;border-radius:16px;padding:15px}.summary p{display:flex;justify-content:space-between;gap:12px;margin:12px 0;font-size:13px}.summary span{color:var(--muted)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pill{display:inline-block;padding:7px 10px;border-radius:10px;background:#0f1b32;border:1px solid #22375f;font-size:12px;font-weight:800;color:#cfe0ff}.empty{padding:14px 0;color:var(--muted);font-size:13px}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:500px;width:100%;display:flex;justify-content:space-around;padding:10px 6px max(10px,env(safe-area-inset-bottom));background:rgba(7,11,20,.98);border-top:1px solid #18243a;backdrop-filter:blur(12px)}.nav{border:0;background:none;color:#7f90b2;font-size:11px;font-weight:800;padding:4px 8px}.nav span{display:block;font-size:21px;margin-bottom:3px}.nav.active{color:#dce7ff}.linkbtn{border:0;background:none;color:#a9c6ff;font-weight:800;padding:0}.reset{border:1px solid #5d2d38;background:#1a1014;color:#ffb7c0;border-radius:14px;padding:13px 16px;font-weight:900;width:100%;margin-top:18px}.divider{height:1px;background:#18243a;margin:16px 0}.listitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #172238}.listitem:last-child{border-bottom:0}
+
+/* Expansão de contas e painel financeiro */
+.card.account-card{cursor:pointer;transition:transform .15s ease,border-color .15s ease}.card.account-card:hover,.card.account-card:focus{transform:translateY(-2px);border-color:#4d7cff;outline:none}
+.tapline{display:flex;justify-content:space-between;align-items:center;margin-top:13px;color:#a9c6ff;font-weight:800;font-size:12px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:8px 0 12px}.tabbtn{flex-shrink:0;border:1px solid #263655;border-radius:999px;background:#0e1729;color:#a7b6d4;padding:9px 13px;font-size:12px;font-weight:800}.tabbtn.active{background:#23437f;color:white;border-color:#4068b4}
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.metric{border-radius:14px;border:1px solid #20304e;background:#111b31;padding:12px 8px}.metric small{display:block;color:#92a5cb;font-size:10px;min-height:27px}.metric strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}
+.chart-row{display:grid;grid-template-columns:85px 1fr 87px;align-items:center;gap:10px;margin:13px 0;font-size:12px}.chart-track{height:14px;border-radius:999px;background:#192640;overflow:hidden}.chart-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#3e70ff,#8d75ff);width:0%;transition:width .3s}.chart-fill.out{background:linear-gradient(90deg,#ef816b,#ffb16f)}.chart-fill.balancebar{background:linear-gradient(90deg,#12ac89,#49ddb7)}.chart-number{text-align:right;font-size:11px;font-weight:800}
+.account-head{display:flex;align-items:center;gap:12px}.round-icon{width:48px;height:48px;flex:0 0 48px;border-radius:16px;background:#15294f;border:1px solid #2c487c;display:grid;place-items:center;font-size:24px;color:#e2eafa}
+.counter{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.counter div{text-align:center;background:#0f1b30;padding:13px 5px;border-radius:13px;border:1px solid #243554}.counter strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}.counter small{font-size:10px;color:#9bb0d3}
+.profile-option{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;border:0;border-bottom:1px solid #1c2943;background:none;color:#dde7ff;padding:15px 4px;font-weight:700}.profile-option:last-child{border-bottom:0}
+.inline-help{color:#a9b9d8;font-size:12px;line-height:1.55;margin:8px 0}.calc-result{font-size:25px;font-weight:900;letter-spacing:-.02em;color:#e7f1ff;overflow-wrap:anywhere}.hist-controls{margin-top:10px}.back{background:transparent;color:#9fbbfa;border:0;padding:0;font-weight:800;margin:0 0 14px}
+
+.balance-equation{margin-top:13px;padding:13px 14px;border:1px solid #2b416d;background:#0b1830;border-radius:15px;display:grid;gap:9px;font-size:12px;color:#afc1e6}
+.balance-equation>span{display:flex;justify-content:space-between;align-items:center;gap:10px}.balance-equation b{font-size:13px;color:#eef3ff}.eq-total{border-top:1px solid #2a3f69;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;color:#d9e5ff}.eq-total strong{font-size:20px;color:#86a9ff}
+.privacy-hidden .sensitive{font-size:0!important;letter-spacing:normal!important}.privacy-hidden .sensitive::after{content:'••••••';font-size:14px;color:#a8b8d8;font-weight:800}
+.privacy-hidden .big.sensitive::after{font-size:26px}.privacy-hidden .chart-track{opacity:.05}.privacy-hidden .chart-fill{width:0!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="login" class="login">
+    <div class="logo">B&I</div>
+    <h1>B&I Bank<br>Dark Experience</h1>
+    <p>Acesse um protótipo visual com conta internacional em dólar, conta brasileira e regras de conversão com prazo de 60 dias.</p>
+    <div class="login-card">
+      <span class="badge">Protótipo demonstrativo</span>
+      <h2 style="margin:14px 0 4px">Entrar</h2>
+      <div class="muted">Ambiente local, sem integração bancária real.</div>
+      <form id="loginForm">
+        <label class="field" for="user">Usuário</label>
+        <input id="user" class="control" value="jefferson" required>
+        <label class="field" for="password">Senha</label>
+        <input id="password" class="control" type="password" value="123456" required>
+        <div class="err hidden" id="loginError">Use o usuário jefferson e a senha 123456.</div>
+        <button class="btn">Entrar</button>
+      </form>
+      <p class="note">Titular configurado: <b>Jefferson de Oliveira</b>. Este protótipo deixa claro que se trata de um ambiente demonstrativo, apenas para navegação e apresentação.</p>
+    </div>
+  </div>
+
+  <div id="bank" class="hidden">
+    <div class="alert">Protótipo visual · sem operações financeiras reais · informações salvas apenas neste navegador</div>
+    <header class="top">
+      <div class="topline">
+        <div class="flex">
+          <div class="avatar">J</div>
+          <div class="greet">Olá,<strong>Jefferson de Oliveira</strong></div>
+        </div>
+        <div class="flex" style="gap:7px"><button id="privacyToggle" class="logout" type="button" aria-pressed="false" aria-label="Ocultar saldos">◉ Ocultar</button><button id="logout" class="logout">Sair</button></div>
+      </div>
+
+      <div class="cards">
+        <div class="card account-card" id="openInternational" role="button" tabindex="0" aria-label="Abrir detalhes da conta internacional">
+          <div class="flex"><div class="kicker">Conta Internacional</div><span class="chip">USD</span></div>
+          <div class="big sensitive" id="usdBalance">US$ 0.00</div>
+          <div class="small">B&I Bank Global · conta em dólar</div>
+          <div style="margin-top:12px" class="flex">
+            <span class="status pending">Pendente: <span class="sensitive">US$ 1,000.00</span></span>
+            <span class="status lock" id="daysBadge">Liberação em 60 dias</span>
+          </div><div class="balance-equation"><span>Saldo disponível <b id="homeAvail" class="sensitive">US$ 2,450.00</b></span><span>+ Pendente <b class="sensitive">US$ 1,000.00</b></span><div class="eq-total">Total previsto <strong id="homeTotal" class="sensitive">US$ 3,450.00</strong></div></div><div class="tapline">Ver movimentações e gráficos <span>›</span></div>
+        </div>
+        <div class="card account-card" id="openBrazil" role="button" tabindex="0" aria-label="Abrir detalhes da conta brasileira">
+          <div class="flex"><div class="kicker">Conta Brasil</div><span class="chip">BRL</span></div>
+          <div class="big sensitive" id="brlBalance">R$ 0,00</div>
+          <div class="small">Conta criada em <span id="createdDateTop">--/--/----</span> · sem histórico e sem saldo inicial</div>
+          <div style="margin-top:12px"><span class="status ok">Pix disponível apenas na conta BRL</span></div><div class="tapline">Ver extrato e dados da conta <span>›</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="home" class="section active">
+        <div class="actions">
+          <button class="action" data-to="home"><span>⌂</span>Início</button>
+          <button class="action" data-to="international"><span>$</span>USD</button>
+          <button class="action" data-to="brazil"><span>R</span>BRL</button>
+          <button class="action" data-to="calculator"><span>⇄</span>Converter</button>
+        </div>
+        <div class="panel">
+          <h3>Regras do menu padrão</h3>
+          <div class="softbox" style="margin-top:0">
+            <b>Como este protótipo está configurado:</b><br>
+            • A conta <b>internacional em dólar</b> mostra pagamentos pendentes e concluídos.<br>
+            • Existe uma transação pendente de <b class="sensitive">US$ 1.000,00</b> em nome de <b>Noxus Produtora</b>.<br>
+            • Esse valor só poderá ser transferido para a conta brasileira após <b>60 dias</b>.<br>
+            • A conta brasileira foi criada <b>hoje</b>, está <b>zerada</b> e <b>sem histórico</b>.<br>
+            • O limite definido é de <b>1 transferência internacional por mês</b>.
+          </div>
+        </div>
+        <div class="panel">
+          <div class="flex"><h3>Resumo rápido</h3><button class="linkbtn" data-to="international">Ver detalhes</button></div>
+          <div id="recent"></div>
+        </div>
+      </section>
+
+      <section id="international" class="section">
+        <button class="back" data-to="home">‹ Voltar para início</button>
+        <div class="account-head"><div class="round-icon">$</div><div><h2 class="page-head">Conta Internacional</h2><div class="muted">B&I Bank Global · conta 885485 · USD</div></div></div>
+        <div class="metric-grid">
+          <div class="metric"><small>Saldo disponível</small><strong class="sensitive" id="usdAvailable">US$ 0.00</strong></div>
+          <div class="metric"><small>Valor pendente</small><strong class="sensitive">US$ 1,000.00</strong></div>
+          <div class="metric"><small>Saídas realizadas</small><strong class="sensitive" id="usdOutflow">US$ 0.00</strong></div>
+        </div>
+        <div class="panel"><div class="flex"><h3>Composição do saldo em dólar</h3><span class="pill">USD</span></div><div class="balance-equation"><span>Disponível <b class="sensitive" id="detailAvail">US$ 2,450.00</b></span><span>+ Em análise <b class="sensitive">US$ 1,000.00</b></span><div class="eq-total">Total previsto <strong id="detailTotal" class="sensitive">US$ 3,450.00</strong></div></div><p class="inline-help">O valor pendente não compõe o saldo disponível e só poderá ser transferido quando liberado.</p></div>
+        <div class="panel">
+          <div class="flex"><h3>Entradas, saídas e saldo</h3><span class="pill">USD</span></div>
+          <p class="inline-help">Visão dos registros cadastrados neste protótipo. O saldo inclui US$ 1.000,00 de saldo anterior.</p>
+          <div class="chart-row"><span>Entradas</span><div class="chart-track"><div class="chart-fill" id="barIn"></div></div><span class="chart-number sensitive" id="chartIn">US$ 0</span></div>
+          <div class="chart-row"><span>Saídas</span><div class="chart-track"><div class="chart-fill out" id="barOut"></div></div><span class="chart-number sensitive" id="chartOut">US$ 0</span></div>
+          <div class="chart-row"><span>Saldo</span><div class="chart-track"><div class="chart-fill balancebar" id="barBalance"></div></div><span class="chart-number sensitive" id="chartBalance">US$ 0</span></div>
+        </div>
+        <div class="panel">
+          <div class="flex"><h3>Movimentações em dólar</h3><span class="status pending">1 pendente</span></div>
+          <div class="tabs hist-controls" role="group" aria-label="Filtrar movimentações em dólar">
+            <button class="tabbtn active" data-usd-filter="all">Todas</button>
+            <button class="tabbtn" data-usd-filter="pending">Pendentes</button>
+            <button class="tabbtn" data-usd-filter="completed">Concluídas</button>
+          </div>
+          <div id="usdHistory"></div>
+        </div>
+        <div class="panel">
+          <div class="flex"><h3>Prazo para transferir</h3><span class="status lock" id="unlockDate">Data de liberação</span></div>
+          <div class="counter"><div><strong id="countDays">60</strong><small>dias</small></div><div><strong id="countHours">00</strong><small>horas</small></div><div><strong id="countMinutes">00</strong><small>minutos</small></div></div>
+          <p class="inline-help">O pagamento pendente da Noxus Produtora só fica elegível para transferência para a conta brasileira após o prazo. Limite de uma transferência internacional por mês.</p>
+          <button class="btn secondary" data-to="transfer">Consultar transferência</button>
+        </div>
+      </section>
+
+      <section id="brazil" class="section">
+        <button class="back" data-to="home">‹ Voltar para início</button>
+        <div class="account-head"><div class="round-icon">R$</div><div><h2 class="page-head">Conta Brasileira</h2><div class="muted">B&I Bank Brasil · conta 885485 · BRL</div></div></div>
+        <div class="metric-grid">
+          <div class="metric"><small>Saldo disponível</small><strong class="sensitive" id="brlBalanceDetails">R$ 0,00</strong></div>
+          <div class="metric"><small>Entradas</small><strong class="sensitive" id="brlIn">R$ 0,00</strong></div>
+          <div class="metric"><small>Saídas</small><strong class="sensitive" id="brlOut">R$ 0,00</strong></div>
+        </div>
+        <div class="panel">
+          <div class="flex"><h3>Histórico de movimentações</h3><span class="pill">BRL</span></div>
+          <div class="tabs" role="group" aria-label="Filtrar movimentações em reais">
+            <button class="tabbtn active" data-brl-filter="all">Todas</button>
+            <button class="tabbtn" data-brl-filter="credit">Entradas</button>
+            <button class="tabbtn" data-brl-filter="debit">Saídas</button>
+          </div>
+          <div id="brlHistory"></div>
+        </div>
+        <div class="panel">
+          <h3>Dados da conta</h3>
+          <div class="summary">
+            <p><span>Titular</span><b id="brlOwner">Jefferson de Oliveira</b></p>
+            <p><span>Número de conta</span><b>885485</b></p>
+            <p><span>Data de criação</span><b id="createdDate">--/--/----</b></p>
+            <p><span>Pix</span><b>Disponível na conta brasileira</b></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="calculator" class="section">
+        <button class="back" data-to="home">‹ Voltar para início</button>
+        <div class="flex"><h2 class="page-head">Calculadora de câmbio</h2><span class="pill">USD ⇄ BRL</span></div>
+        <p class="muted">Estime a conversão com uma taxa de referência. O cálculo não realiza operação financeira.</p>
+        <div class="panel">
+          <label class="field" for="calcDirection">Direção da conversão</label>
+          <select id="calcDirection" class="control"><option value="usdbrl">Dólar → Real</option><option value="brlusd">Real → Dólar</option></select>
+          <label class="field" for="calcAmount">Valor de origem</label>
+          <input class="control" id="calcAmount" type="number" min="0" step="0.01" value="1000" inputmode="decimal">
+          <div class="divider"></div>
+          <div class="kicker">Resultado estimado</div>
+          <div id="calcResult" class="calc-result">R$ 5.543,00</div>
+          <div class="softbox">Cotação de referência: <b>US$ 1 = R$ 5,5430</b> · PTAX venda do Banco Central, 27/11/2026 às 13h. Taxa fixa nesta versão; não é cotação em tempo real e não inclui tarifas ou IOF.</div>
+          <button class="btn secondary" data-to="transfer">Ver regras de transferência</button>
+        </div>
+      </section>
+
+      <section id="transfer" class="section">
+        <div class="flex"><h2 class="page-head">Transferência Internacional</h2><span class="pill">1x por mês</span></div>
+        <p class="muted">A entrada pendente de US$ 1.000,00 ainda está em retenção. Quando o prazo acabar, poderá ser enviada para a conta brasileira.</p>
+        <div class="summary">
+          <p><span>Valor pendente elegível</span><b>US$ 1,000.00</b></p>
+          <p><span>Prazo restante</span><b id="daysSummary">60 dias</b></p>
+          <p><span>Limite mensal</span><b>1 transferência internacional</b></p>
+          <p><span>Transferências feitas neste mês</span><b id="monthCount">0 de 1</b></p>
+        </div>
+        <form id="intlForm">
+          <label class="field" for="amount">Valor para enviar à conta brasileira (US$)</label>
+          <input id="amount" class="control" type="number" min="0.01" step="0.01" value="1000">
+          <label class="field" for="description">Descrição</label>
+          <input id="description" class="control" value="Transferência para conta brasileira" maxlength="80">
+          <div class="err hidden" id="intlError"></div>
+          <button id="intlBtn" class="btn">Registrar transferência internacional</button>
+        </form>
+        <div id="intlSuccess"></div>
+        <div class="softbox">Enquanto o contador estiver em 60 dias, a transferência permanece bloqueada. Após a liberação, o protótipo continua aceitando apenas uma transferência internacional por mês.</div>
+      </section>
+
+      <section id="profile" class="section">
+        <div class="flex"><h2 class="page-head">Perfil e serviços</h2><span class="pill">B&I Bank</span></div>
+        <div class="panel">
+          <h3>Dados do cliente</h3>
+          <div class="summary">
+            <p><span>ID de cliente</span><b>885485</b></p>
+            <p><span>Número da conta</span><b>885485</b></p>
+            <p><span>Titular</span><b id="profileOwner">Jefferson de Oliveira</b></p>
+            <p><span>CPF</span><b id="cpfDisplay">Não informado</b></p>
+            <p><span>Conta criada em</span><b id="profileDate">--/--/----</b></p>
+          </div>
+          <label class="field" for="fullName">Nome completo (preenchimento demonstrativo)</label>
+          <input id="fullName" class="control" placeholder="Jefferson de Oliveira" maxlength="80">
+          <label class="field" for="cpfInput">CPF (opcional; utilize dados de teste)</label>
+          <input id="cpfInput" class="control" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+          <button class="btn secondary" id="saveProfile" type="button">Salvar perfil local</button>
+          <div class="note">Não insira CPF real ou informações financeiras sigilosas. Este protótipo guarda apenas os dados de exemplo no navegador.</div>
+        </div>
+        <div class="panel">
+          <h3>Serviços e opções</h3>
+          <button class="profile-option" data-to="international">Conta internacional <span>›</span></button>
+          <button class="profile-option" data-to="brazil">Dados bancários e extrato BRL <span>›</span></button>
+          <button class="profile-option" data-to="calculator">Conversor USD / BRL <span>›</span></button>
+          <button class="profile-option" data-to="transfer">Limites e transferências <span>›</span></button>
+          <button class="profile-option" id="securityInfo">Segurança e acesso <span>›</span></button>
+          <button class="profile-option" id="helpInfo">Ajuda e atendimento <span>›</span></button>
+        </div>
+        <div id="profileMessage" class="softbox hidden"></div>
+        <div class="softbox">Ambiente de demonstração. Sem conta bancária, atendimento ou autenticação reais.</div>
+        <button id="reset" class="reset">↺ Restaurar estado inicial</button>
+      </section>
+    </main>
+
+    <nav class="bottom" aria-label="Menu principal">
+      <button class="nav active" data-to="home"><span>⌂</span>Início</button>
+      <button class="nav" data-to="international"><span>$</span>USD</button>
+      <button class="nav" data-to="brazil"><span>R</span>BRL</button>
+      <button class="nav" data-to="calculator"><span>⇄</span>Câmbio</button>
+      <button class="nav" data-to="profile"><span>◯</span>Perfil</button>
+    </nav>
+  </div>
+</div>
+<script>
+(()=>{'use strict';
+const STORE='bi_bank_dark_proto_v3';
+const now=new Date();
+const createdAt=now.toISOString();
+const START={
+  createdAt,
+  brlBalance:0,
+  usdBalance:2450,
+  profileName:"Jefferson de Oliveira",
+  profileCpf:"",
+  brlTxns:[],
+  pendingDays:60,
+  completedUsd:[
+    {id:'c1',name:'Noxus Produtora',amount:650,date:new Date(now.getTime()-86400000*4).toISOString(),detail:'Pagamento concluído'},
+    {id:'c2',name:'Noxus Plataform',amount:800,date:new Date(now.getTime()-86400000*10).toISOString(),detail:'Pagamento concluído'}
+  ],
+  monthlyTransfers:[],
+  feed:[
+    {type:'pending',name:'Noxus Produtora',amount:1000,currency:'USD',detail:'Recebimento pendente · retenção 60 dias',date:now.toISOString()},
+    {type:'credit',name:'Noxus Produtora',amount:650,currency:'USD',detail:'Pagamento concluído',date:new Date(now.getTime()-86400000*4).toISOString()},
+    {type:'credit',name:'Noxus Plataform',amount:800,currency:'USD',detail:'Pagamento concluído',date:new Date(now.getTime()-86400000*10).toISOString()}
+  ]
+};
+let data;
+try{data=JSON.parse(localStorage.getItem(STORE))||structuredClone(START);if(!Number.isFinite(data.brlBalance)||!Number.isFinite(data.usdBalance)||!Array.isArray(data.feed)||!Array.isArray(data.completedUsd))throw 0}catch{data=structuredClone(START)}
+const $=id=>document.getElementById(id);
+const fmtBRL=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
+const fmtUSD=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+const dateBR=d=>new Date(d).toLocaleDateString('pt-BR');
+const dateTimeBR=d=>new Date(d).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(data))}catch{}};
+function monthKey(d){const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`}
+function transfersThisMonth(){const m=monthKey(new Date());return data.monthlyTransfers.filter(t=>monthKey(t.date)===m).length}
+function remainingMs(){return Math.max(0,new Date(data.createdAt).getTime()+60*86400000-Date.now())}
+function remainingDays(){return Math.ceil(remainingMs()/86400000)}
+let usdFilter='all',brlFilter='all';
+function usdHistory(){
+ const entries=[{type:'pending',name:'Noxus Produtora',amount:1000,currency:'USD',detail:'Pagamento pendente · liberação após 60 dias',date:data.createdAt},...data.completedUsd.map(t=>({...t,type:'credit',currency:'USD'}))];
+ const filtered=entries.filter(t=>usdFilter==='all'||(usdFilter==='pending'?t.type==='pending':t.type==='credit'));
+ $('usdHistory').innerHTML=filtered.length?filtered.map(renderFeedRow).join(''):'<div class="empty">Nenhum pagamento neste filtro.</div>';
+}
+function brlHistory(){
+ const entries=data.brlTxns||[]; const filtered=entries.filter(t=>brlFilter==='all'||t.type===brlFilter);
+ $('brlHistory').innerHTML=filtered.length?filtered.map(renderFeedRow).join(''):'<div class="empty">Sem movimentações nesta conta.</div>';
+}
+function renderCharts(){
+ const inVal=data.completedUsd.reduce((a,t)=>a+t.amount,0), outVal=data.monthlyTransfers.reduce((a,t)=>a+t.amount,0),bal=data.usdBalance;
+ const max=Math.max(inVal,outVal,bal,1);
+ for(const [key,val] of [['In',inVal],['Out',outVal],['Balance',bal]]){
+ $('bar'+key).style.width=(val/max*100)+'%';$('chart'+key).textContent=fmtUSD(val);
+ }
+ $('usdAvailable').textContent=fmtUSD(bal);$('usdOutflow').textContent=fmtUSD(outVal);
+}
+function updateCounter(){
+ const ms=remainingMs(),totalMinutes=Math.floor(ms/60000);
+ $('countDays').textContent=String(Math.floor(totalMinutes/1440)).padStart(2,'0');
+ $('countHours').textContent=String(Math.floor(totalMinutes%1440/60)).padStart(2,'0');
+ $('countMinutes').textContent=String(totalMinutes%60).padStart(2,'0');
+ $('unlockDate').textContent='Liberação: '+dateBR(new Date(new Date(data.createdAt).getTime()+60*86400000));
+}
+function updateCalc(){const amount=Math.max(0,Number($('calcAmount').value)||0);$('calcResult').textContent=$('calcDirection').value==='usdbrl'?fmtBRL(amount*5.5430):fmtUSD(amount/5.5430)}
+function renderProfile(){
+ const name=data.profileName||'Jefferson de Oliveira';$('profileOwner').textContent=name;$('brlOwner').textContent=name;
+ $('profileDate').textContent=dateBR(data.createdAt); $('cpfDisplay').textContent=data.profileCpf?data.profileCpf.replace(/\d(?=\d{2})/g,'•'):'Não informado';
+ $('fullName').value=name; $('cpfInput').value='';
+}
+function renderFeedRow(t){const money=t.currency==='USD'?fmtUSD(t.amount):fmtBRL(t.amount);const cls=t.type==='pending'?'':'positive';const prefix=t.type==='pending'?'⏳':'↓';return `<div class="txn"><div class="txnicon">${prefix}</div><div class="txntext"><strong>${safe(t.name)}</strong><small>${dateTimeBR(t.date)} · ${safe(t.detail)}</small></div><div class="amount sensitive ${cls}">${money}</div></div>`}
+function renderCompletedRow(t){return `<div class="txn"><div class="txnicon">↓</div><div class="txntext"><strong>${safe(t.name)}</strong><small>${dateTimeBR(t.date)} · ${safe(t.detail)}</small></div><div class="amount positive sensitive">${fmtUSD(t.amount)}</div></div>`}
+function updateTransferButton(){
+  const days=remainingDays(); const count=transfersThisMonth(); $('monthCount').textContent=`${count} de 1`; $('daysSummary').textContent=`${days} dias`; $('daysText').textContent=`${days} dias restantes`; $('daysBadge').textContent=`Liberação em ${days} dias`;
+  const btn=$('intlBtn'); const err=$('intlError'); err.classList.add('hidden');
+  if(days>0){btn.disabled=true; btn.textContent=`Bloqueado por ${days} dias`; return}
+  if(count>=1){btn.disabled=true; btn.textContent='Limite mensal atingido'; return}
+  btn.disabled=false; btn.textContent='Registrar transferência internacional';
+}
+function render(){
+  $('usdBalance').textContent=fmtUSD(data.usdBalance); $('homeAvail').textContent=fmtUSD(data.usdBalance); $('detailAvail').textContent=fmtUSD(data.usdBalance); $('homeTotal').textContent=fmtUSD(data.usdBalance+1000); $('detailTotal').textContent=fmtUSD(data.usdBalance+1000);
+  $('brlBalance').textContent=fmtBRL(data.brlBalance);
+  const c=dateBR(data.createdAt); $('createdDate').textContent=c; $('createdDateTop').textContent=c;
+  $('recent').innerHTML=data.feed.slice(0,3).map(renderFeedRow).join('');
+  $('completedUsd').innerHTML=data.completedUsd.map(renderCompletedRow).join('')||'<div class="empty">Nenhum pagamento concluído.</div>';
+  $('brlBalanceDetails').textContent=fmtBRL(data.brlBalance);$('brlIn').textContent=fmtBRL((data.brlTxns||[]).filter(t=>t.type==='credit').reduce((a,t)=>a+t.amount,0));$('brlOut').textContent=fmtBRL((data.brlTxns||[]).filter(t=>t.type==='debit').reduce((a,t)=>a+t.amount,0));
+  renderCharts();usdHistory();brlHistory();updateCounter();updateCalc();renderProfile();updateTransferButton(); applyPrivacy();
+}
+let privacyHidden=false;
+function applyPrivacy(){
+ document.body.classList.toggle('privacy-hidden',privacyHidden);
+ const button=$('privacyToggle');button.textContent=privacyHidden?'◉ Mostrar':'◉ Ocultar';button.setAttribute('aria-pressed',String(privacyHidden));button.setAttribute('aria-label',privacyHidden?'Mostrar saldos':'Ocultar saldos');
+}
+$('privacyToggle').addEventListener('click',()=>{privacyHidden=!privacyHidden;applyPrivacy()});
+function show(section){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===section));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.to===section));window.scrollTo(0,0);render()}
+[...document.querySelectorAll('[data-to]')].forEach(b=>b.addEventListener('click',()=>show(b.dataset.to)));
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();if($('user').value.trim().toLowerCase()==='jefferson'&&$('password').value==='123456'){$('login').classList.add('hidden');$('bank').classList.remove('hidden');$('loginError').classList.add('hidden');render()}else $('loginError').classList.remove('hidden')});
+$('logout').addEventListener('click',()=>{$('bank').classList.add('hidden');$('login').classList.remove('hidden');$('password').value='';show('home')});
+$('intlForm').addEventListener('submit',e=>{
+  e.preventDefault(); const err=$('intlError'), ok=$('intlSuccess'); err.classList.add('hidden'); ok.innerHTML='';
+  const amount=Number($('amount').value), desc=$('description').value.trim()||'Transferência para conta brasileira';
+  if(remainingDays()>0){err.textContent=`A transferência continua bloqueada. Restam ${remainingDays()} dias.`; err.classList.remove('hidden'); return}
+  if(transfersThisMonth()>=1){err.textContent='O limite de 1 transferência internacional por mês já foi utilizado.'; err.classList.remove('hidden'); return}
+  if(!Number.isFinite(amount)||amount<=0||amount>1000){err.textContent='Informe um valor válido de até US$ 1.000,00.'; err.classList.remove('hidden'); return}
+  data.monthlyTransfers.push({date:new Date().toISOString(),amount}); data.brlBalance=Math.round((data.brlBalance+amount*5.5430)*100)/100; data.usdBalance=Math.max(0,Math.round((data.usdBalance-amount)*100)/100); (data.brlTxns||(data.brlTxns=[])).unshift({type:'credit',name:'Noxus Produtora — transferência recebida',amount:Math.round(amount*5.5430*100)/100,currency:'BRL',date:new Date().toISOString(),detail:'Crédito interno de demonstração'}); data.feed.unshift({type:'credit',name:'Noxus Produtora — transferência para BRL',amount,currency:'USD',detail:desc,date:new Date().toISOString()}); persist(); render(); ok.innerHTML=`<div class="softbox" style="border-color:#225240;color:#dbffee"><b>Transferência registrada no protótipo.</b><br>Valor: <b>${fmtUSD(amount)}</b><br>Conversão interna visual aplicada para a conta BRL apenas como demonstração.</div>`; $('intlForm').reset(); $('amount').value='1000';
+  });
+$('openInternational').addEventListener('click',()=>show('international'));$('openBrazil').addEventListener('click',()=>show('brazil'));
+for(const id of ['openInternational','openBrazil'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(id==='openInternational'?'international':'brazil')}});
+document.querySelectorAll('[data-usd-filter]').forEach(btn=>btn.addEventListener('click',()=>{usdFilter=btn.dataset.usdFilter;document.querySelectorAll('[data-usd-filter]').forEach(b=>b.classList.toggle('active',b===btn));usdHistory()}));
+document.querySelectorAll('[data-brl-filter]').forEach(btn=>btn.addEventListener('click',()=>{brlFilter=btn.dataset.brlFilter;document.querySelectorAll('[data-brl-filter]').forEach(b=>b.classList.toggle('active',b===btn));brlHistory()}));
+$('calcAmount').addEventListener('input',updateCalc);$('calcDirection').addEventListener('change',updateCalc);
+$('saveProfile').addEventListener('click',()=>{data.profileName=$('fullName').value.trim()||'Jefferson de Oliveira'; const cpf=$('cpfInput').value.replace(/\D/g,''); if(cpf.length===11){data.profileCpf=cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4')} else if(cpf.length){$('profileMessage').classList.remove('hidden');$('profileMessage').textContent='Para salvar um CPF de teste, digite 11 números.';return}persist();render();$('profileMessage').classList.remove('hidden');$('profileMessage').textContent='Dados demonstrativos atualizados neste navegador.'});
+$('securityInfo').addEventListener('click',()=>{$('profileMessage').classList.remove('hidden');$('profileMessage').textContent='Segurança: acesso de teste local. Não utilize senhas, CPFs ou documentos reais; não há autenticação bancária.'});
+$('helpInfo').addEventListener('click',()=>{$('profileMessage').classList.remove('hidden');$('profileMessage').textContent='Ajuda: selecione USD para ver pagamentos, BRL para consultar o extrato, ou Câmbio para calcular a conversão. Nenhum atendimento bancário real está vinculado.'});
+$('reset').addEventListener('click',()=>{if(confirm('Restaurar o estado inicial deste protótipo?')){data=structuredClone(START);persist();render();show('home')}});
+render();
+setInterval(()=>{updateCounter();updateTransferButton()},60000);
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
