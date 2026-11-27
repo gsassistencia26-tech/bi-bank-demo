@@ -1,17 +1,3 @@
-B&I Bank V3 — protótipo PWA
-==================================
-Envie os arquivos DESTA PASTA para a raiz de um repositório GitHub Pages.
-Não envie somente o ZIP: extraia antes.
+B&I Bank v3.1 (PWA)
 
-Arquivos: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, .nojekyll.
-
-GitHub: Settings > Pages > Deploy from a branch > main > /(root) > Save.
-Depois visite https://SEU_USUARIO.github.io/NOME_REPOSITORIO/
-No Chrome para Android: menu ⋮ > Instalar app / Adicionar à tela inicial.
-
-Observações:
-- Demonstração fictícia, não é uma instituição financeira real.
-- Login e dados são locais, não são seguros para dados pessoais reais.
-- GitHub Pages serve páginas publicamente; qualquer pessoa com o link pode ver o HTML e os saldos fictícios nele configurados.
-- Armazenamento do navegador pode ser apagado e é separado por origem.
-- Sem internet pode funcionar após a primeira visita e instalação, graças ao cache.
+No GitHub, substitua index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png na raiz do repositório. Faça Commit changes e aguarde o deploy concluir em Actions. Reabra o aplicativo no Android com internet para atualizar. A navegação usa telas internas, sem trocar o endereço. A indicação de demonstração permanece por segurança.

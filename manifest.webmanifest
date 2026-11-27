@@ -1,7 +1,7 @@
 {
-  "name": "B&I Bank — Protótipo Demonstrativo",
-  "short_name": "B&I Demo",
-  "description": "Protótipo demonstrativo fictício para navegação e testes locais; não é um banco real.",
+  "name": "B&I Bank — Demonstração",
+  "short_name": "B&I Bank",
+  "description": "Interface fictícia para testes e apresentação, sem serviços financeiros reais.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
