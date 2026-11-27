@@ -1,0 +1,26 @@
+{
+  "name": "B&I Bank — Protótipo Demonstrativo",
+  "short_name": "B&I Demo",
+  "description": "Protótipo demonstrativo fictício para navegação e testes locais; não é um banco real.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
